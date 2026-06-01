@@ -123,6 +123,8 @@ public class AlunoView extends JFrame {
             BufferedImage img = ImageIO.read(path.toFile());
             if (img == null) throw new Exception("Formato de imagem não suportado");
 
+            img = rotateImage90Clockwise(img);
+
             Image scaled = scaleToFit(img, lblFoto.getWidth() - 10, lblFoto.getHeight() - 30);
             lblFoto.setIcon(new ImageIcon(scaled));
             lblFoto.setText(null);
@@ -130,6 +132,20 @@ public class AlunoView extends JFrame {
             lblFoto.setText("Erro ao carregar foto: " + ex.getMessage());
             lblFoto.setIcon(null);
         }
+    }
+
+    private static BufferedImage rotateImage90Clockwise(BufferedImage img) {
+        int width = img.getWidth();
+        int height = img.getHeight();
+        
+        BufferedImage rotated = new BufferedImage(height, width, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = rotated.createGraphics();
+        g2d.translate(height, 0);
+        g2d.rotate(Math.PI / 2);
+        g2d.drawImage(img, 0, 0, null);
+        g2d.dispose();
+        
+        return rotated;
     }
 
     private static Image scaleToFit(BufferedImage img, int maxW, int maxH) {
